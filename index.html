@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentoActivo - Prototipo Premium</title>
+    <style>
+        /* Estilos Generales y Fondo */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #d5dce2; /* Gris azulado de fondo */
+            margin: 0; 
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .app-container {
+            background-color: white;
+            width: 100%;
+            max-width: 800px; /* Lo hicimos más ancho para que quepan más cosas */
+            min-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Barra de Navegación Superior */
+        .navbar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h2 { margin: 0; font-size: 1.4em; color: #ecf0f1; }
+        .navbar .nav-links { font-size: 0.9em; cursor: pointer; }
+
+        /* Contenido Principal y Pantallas */
+        .content { flex-grow: 1; padding: 30px; position: relative; }
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Textos y Botones */
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 5px;}
+        p.subtitle { color: #7f8c8d; text-align: center; font-size: 1.1em; margin-bottom: 30px; }
+        
+        .btn { 
+            display: block; width: 100%; padding: 15px; margin: 15px 0; 
+            border: none; border-radius: 8px; font-size: 1.1em; font-weight: bold;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-empresa { background-color: #34495e; color: white; }
+        .btn-empresa:hover { background-color: #2c3e50; }
+        .btn-talento { background-color: #2ecc71; color: white; }
+        .btn-talento:hover { background-color: #27ae60; }
+        .btn-volver { background-color: #ecf0f1; color: #2c3e50; font-size: 0.9em; padding: 8px 15px; width: auto; display: inline-block; box-shadow: none; margin-top:0;}
+        .btn-accion { background-color: #3498db; color: white; margin-top: 15px;}
+
+        /* Estadísticas (Cajas superiores) */
+        .dashboard-stats { display: flex; gap: 15px; margin-bottom: 25px; }
+        .stat-box { background-color: #f8f9fa; border-left: 4px solid #3498db; padding: 15px; border-radius: 8px; flex: 1; }
+        .stat-box h4 { margin: 0; color: #7f8c8d; font-size: 0.9em; text-transform: uppercase;}
+        .stat-box p { margin: 5px 0 0 0; font-size: 1.8em; font-weight: bold; color: #2c3e50; }
+
+        /* Tarjetas de Tareas */
+        .card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 20px; margin-bottom: 15px; background-color: #fff; transition: box-shadow 0.3s;}
+        .card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-color: #bdc3c7;}
+        .card h3 { margin: 0 0 10px 0; color: #2980b9; display: flex; justify-content: space-between;}
+        .badge-precio { background-color: #f1c40f; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 0.9em; color: #333;}
+        
+        /* Tabla de Empresa */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; color: #7f8c8d; font-size: 0.9em; text-transform: uppercase;}
+        tr:hover { background-color: #f4f6f6; }
+        .anonimo { color: #e74c3c; font-weight: bold; }
+
+        /* Footer */
+        .footer { background-color: #ecf0f1; text-align: center; padding: 15px; font-size: 0.85em; color: #7f8c8d; border-top: 1px solid #ddd;}
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="navbar">
+            <h2>TalentoActivo 🚀</h2>
+            <div class="nav-links">
+                <span onclick="cambiarPantalla('pantalla-login')">Inicio</span> | 
+                <span onclick="alert('Abriendo centro de ayuda telefónica...')">Ayuda ❓</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="pantalla-login" class="screen active">
+                <br>
+                <h1>Bienvenido a la inclusión</h1>
+                <p class="subtitle">Conectamos experiencia con oportunidades reales.</p>
+                
+                <div style="max-width: 400px; margin: 0 auto; padding-top: 20px;">
+                    <button class="btn btn-empresa" onclick="cambiarPantalla('pantalla-empresa')">
+                        🏢 SOY EMPRESA <br><small style="font-weight:normal; font-size:0.85em; opacity: 0.8;">Buscar talento sin sesgos visuales</small>
+                    </button>
+                    
+                    <button class="btn btn-talento" onclick="cambiarPantalla('pantalla-talento')">
+                        👤 SOY TALENTO SENIOR <br><small style="font-weight:normal; font-size:0.85em; opacity: 0.8;">Ingresar y resolver proyectos</small>
+                    </button>
+
+                    <p style="text-align: center; color: #3498db; margin-top: 25px; cursor: pointer; text-decoration: underline;">¿No tienes cuenta? Regístrate aquí</p>
+                </div>
+            </div>
+
+            <div id="pantalla-talento" class="screen">
+                <button class="btn btn-volver" onclick="cambiarPantalla('pantalla-login')">⬅ Volver</button>
+                
+                <h2 style="text-align: left; color:#2c3e50; margin-top: 10px;">¡Hola, Kirito! 👋</h2>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-box" style="border-color: #2ecc71;">
+                        <h4>Nivel Actual</h4>
+                        <p>Senior ⭐</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Proyectos Completados</h4>
+                        <p>12</p>
+                    </div>
+                    <div class="stat-box" style="border-color: #f1c40f;">
+                        <h4>Ingresos del Mes</h4>
+                        <p>$185.000</p>
+                    </div>
+                </div>
+
+                <h3 style="color: #7f8c8d; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px;">Proyectos Recomendados para ti:</h3>
+
+                <div class="card">
+                    <h3>📊 Revisión de Planilla Excel <span class="badge-precio">💰 $15.000</span></h3>
+                    <p style="color: #555;">Busca errores de formato en un documento de inventario de bodega.</p>
+                    <small style="color: #7f8c8d;">⏱️ Tiempo estimado: 2 horas | Empresa Confidencial</small>
+                    <button class="btn btn-accion" onclick="alert('¡Postulación exitosa! El archivo Excel se está descargando en tu equipo.')">Comenzar esta tarea</button>
+                </div>
+
+                <div class="card">
+                    <h3>📞 Servicio al Cliente (Telefónico) <span class="badge-precio">💰 $25.000</span></h3>
+                    <p style="color: #555;">Contactar a 10 clientes para una breve encuesta de satisfacción.</p>
+                    <small style="color: #7f8c8d;">⏱️ Tiempo estimado: 4 horas | Empresa: Retail Chile</small>
+                    <button class="btn btn-accion" onclick="alert('¡Postulación exitosa! Ahora tienes acceso a la lista de teléfonos.')">Comenzar esta tarea</button>
+                </div>
+            </div>
+
+            <div id="pantalla-empresa" class="screen">
+                <button class="btn btn-volver" onclick="cambiarPantalla('pantalla-login')">⬅ Volver</button>
+                <h2 style="text-align: left; margin-top: 10px;">Panel de Reclutamiento Corporativo</h2>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-box">
+                        <h4>Proyectos Activos</h4>
+                        <p>3</p>
+                    </div>
+                    <div class="stat-box" style="border-color: #e74c3c;">
+                        <h4>Evaluaciones Pendientes</h4>
+                        <p>7</p>
+                    </div>
+                </div>
+
+                <p style="background-color: #d4edda; color: #155724; padding: 12px; border-radius: 8px; border-left: 5px solid #28a745;">
+                    <strong>✔️ Modo Skills-Based Hiring:</strong> Estás viendo resultados basados 100% en el mérito de la tarea. Nombres y edades ocultos.
+                </p>
+
+                <h3 style="margin-top: 25px; color: #34495e;">Resultados: "Revisión de Excel"</h3>
+                <table>
+                    <tr>
+                        <th>Candidato (ID Oculto)</th>
+                        <th>Puntaje Obtenido</th>
+                        <th>Tiempo de Entrega</th>
+                        <th>Acción</th>
+                    </tr>
+                    <tr>
+                        <td class="anonimo">Perfil #402</td>
+                        <td><strong style="color: #27ae60; font-size:1.1em;">98/100</strong> ⭐</td>
+                        <td>1h 45m</td>
+                        <td><button style="background: #27ae60; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; font-weight:bold;" onclick="alert('¡Contratado! Se ha revelado el contacto: Don Miguel (62 años). Experiencia previa: Bodeguero.')">Aprobar y Contratar</button></td>
+                    </tr>
+                    <tr>
+                        <td class="anonimo">Perfil #115</td>
+                        <td>85/100</td>
+                        <td>2h 10m</td>
+                        <td><button style="background: #2980b9; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer;">Ver Trabajo</button></td>
+                    </tr>
+                    <tr>
+                        <td class="anonimo">Perfil #889</td>
+                        <td>60/100</td>
+                        <td>3h 05m</td>
+                        <td><button style="background: #e74c3c; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer;">Descartar</button></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 Proyecto Innovación Inacap | Desarrollado por: Arancibia, Barrientos, Castrillo, Marín y Kirito.
+        </div>
+
+    </div>
+
+    <script>
+        function cambiarPantalla(idPantallaDestino) {
+            let pantallas = document.querySelectorAll('.screen');
+            pantallas.forEach(function(pantalla) {
+                pantalla.classList.remove('active');
+            });
+            document.getElementById(idPantallaDestino).classList.add('active');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
