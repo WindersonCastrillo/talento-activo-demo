@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TalentoActivo - Prototipo Premium</title>
+    <title>TalentoActivo - Prototipo Premium V2 (Seguro + Onboarding)</title>
     <style>
         /* Estilos Generales y Fondo */
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #d5dce2; /* Gris azulado de fondo */
+            background-color: #d5dce2; 
             margin: 0; 
             padding: 20px;
             display: flex;
@@ -17,13 +17,14 @@
         .app-container {
             background-color: white;
             width: 100%;
-            max-width: 800px; /* Lo hicimos más ancho para que quepan más cosas */
+            max-width: 800px; 
             min-height: 85vh;
             border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            position: relative; 
         }
 
         /* Barra de Navegación Superior */
@@ -53,12 +54,40 @@
             border: none; border-radius: 8px; font-size: 1.1em; font-weight: bold;
             cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
-        .btn-empresa { background-color: #34495e; color: white; }
-        .btn-empresa:hover { background-color: #2c3e50; }
-        .btn-talento { background-color: #2ecc71; color: white; }
-        .btn-talento:hover { background-color: #27ae60; }
-        .btn-volver { background-color: #ecf0f1; color: #2c3e50; font-size: 0.9em; padding: 8px 15px; width: auto; display: inline-block; box-shadow: none; margin-top:0;}
-        .btn-accion { background-color: #3498db; color: white; margin-top: 15px;}
+        .btn-volver { background-color: #ecf0f1; color: #2c3e50; font-size: 0.9em; padding: 8px 15px; width: auto; display: inline-block; box-shadow: none; margin-top:0; transition: background 0.2s;}
+        .btn-volver:hover { background-color: #bdc3c7; }
+        .btn-accion { background-color: #e74c3c; color: white; margin-top: 15px; font-size: 1.2em;}
+        .btn-accion:hover { background-color: #c0392b; }
+        .btn-comenzar { background-color: #3498db; color: white; border: none; padding: 12px 20px; border-radius: 5px; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: background 0.3s;}
+        .btn-comenzar:hover { background-color: #2980b9; }
+
+        /* Estilos de Login y Credenciales */
+        .login-box {
+            max-width: 400px;
+            margin: 0 auto;
+            padding-top: 10px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .demo-credentials {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #555;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .demo-credentials p { margin: 8px 0; }
+        .demo-credentials strong { color: #2c3e50; }
 
         /* Estadísticas (Cajas superiores) */
         .dashboard-stats { display: flex; gap: 15px; margin-bottom: 25px; }
@@ -69,8 +98,8 @@
         /* Tarjetas de Tareas */
         .card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 20px; margin-bottom: 15px; background-color: #fff; transition: box-shadow 0.3s;}
         .card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-color: #bdc3c7;}
-        .card h3 { margin: 0 0 10px 0; color: #2980b9; display: flex; justify-content: space-between;}
-        .badge-precio { background-color: #f1c40f; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 0.9em; color: #333;}
+        .card h3 { margin: 0 0 10px 0; color: #2980b9; display: flex; justify-content: space-between; align-items: center;}
+        .badge-precio { background-color: #f1c40f; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 0.85em; color: #333;}
         
         /* Tabla de Empresa */
         table { width: 100%; border-collapse: collapse; margin-top: 10px; }
@@ -78,6 +107,29 @@
         th { background-color: #f8f9fa; color: #7f8c8d; font-size: 0.9em; text-transform: uppercase;}
         tr:hover { background-color: #f4f6f6; }
         .anonimo { color: #e74c3c; font-weight: bold; }
+
+        /* V2: Estilos Empáticos y Seguridad */
+        .banner-seguridad { background-color: #e8f5e9; color: #2e7d32; padding: 15px 20px; border-left: 5px solid #2e7d32; border-radius: 5px; margin-bottom: 25px; font-size: 0.95em; line-height: 1.5; }
+        .intro-tarea { font-size: 0.95em; color: #34495e; font-weight: bold; margin-bottom: 10px; margin-top: 0;}
+        .paso-a-paso { list-style-type: none; padding-left: 0; margin: 15px 0; color: #555; line-height: 1.6; font-size: 0.9em; }
+        .paso-a-paso li { background: #f8f9fa; margin-bottom: 5px; padding: 8px 12px; border-radius: 5px; border-left: 3px solid #3498db; }
+        .tiempo { font-size: 0.85em; color: #7f8c8d; margin: 0;}
+
+        /* V2: Guía de Usuario (Onboarding) */
+        .guia-usuario {
+            background-color: #ebf5fb; 
+            border-left: 5px solid #3498db;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .guia-usuario h4 { margin: 0 0 10px 0; font-size: 1.1em; color: #2980b9; }
+        .guia-usuario ol { margin: 0; padding-left: 20px; font-size: 0.95em; line-height: 1.6; }
+
+        /* Botón Flotante Global */
+        .btn-ayuda-flotante { position: fixed; bottom: 30px; right: 30px; background-color: #2ecc71; color: white; padding: 15px 25px; border-radius: 50px; font-weight: bold; text-decoration: none; box-shadow: 0px 4px 10px rgba(0,0,0,0.2); font-size: 1em; z-index: 1000; transition: transform 0.2s; display: none; }
+        .btn-ayuda-flotante:hover { transform: scale(1.05); background-color: #27ae60; }
 
         /* Footer */
         .footer { background-color: #ecf0f1; text-align: center; padding: 15px; font-size: 0.85em; color: #7f8c8d; border-top: 1px solid #ddd;}
@@ -90,35 +142,57 @@
         <div class="navbar">
             <h2>TalentoActivo 🚀</h2>
             <div class="nav-links">
-                <span onclick="cambiarPantalla('pantalla-login')">Inicio</span> | 
+                <span onclick="cerrarSesion()">Inicio</span> | 
                 <span onclick="alert('Abriendo centro de ayuda telefónica...')">Ayuda ❓</span>
             </div>
         </div>
 
         <div class="content">
+            <!-- ==========================================
+                 PANTALLA 1: LOGIN (CON CONTROL DE ACCESO)
+                 ========================================== -->
             <div id="pantalla-login" class="screen active">
                 <br>
                 <h1>Bienvenido a la inclusión</h1>
                 <p class="subtitle">Conectamos experiencia con oportunidades reales.</p>
                 
-                <div style="max-width: 400px; margin: 0 auto; padding-top: 20px;">
-                    <button class="btn btn-empresa" onclick="cambiarPantalla('pantalla-empresa')">
-                        🏢 SOY EMPRESA <br><small style="font-weight:normal; font-size:0.85em; opacity: 0.8;">Buscar talento sin sesgos visuales</small>
-                    </button>
+                <div class="login-box">
+                    <input type="email" id="email-input" class="input-field" placeholder="Correo electrónico institucional o personal">
+                    <input type="password" id="pass-input" class="input-field" placeholder="Contraseña">
                     
-                    <button class="btn btn-talento" onclick="cambiarPantalla('pantalla-talento')">
-                        👤 SOY TALENTO SENIOR <br><small style="font-weight:normal; font-size:0.85em; opacity: 0.8;">Ingresar y resolver proyectos</small>
-                    </button>
+                    <button class="btn btn-accion" onclick="procesarLogin()">Ingresar a la plataforma</button>
 
-                    <p style="text-align: center; color: #3498db; margin-top: 25px; cursor: pointer; text-decoration: underline;">¿No tienes cuenta? Regístrate aquí</p>
+                    <p style="text-align: center; color: #3498db; margin-top: 15px; cursor: pointer; text-decoration: underline; font-size: 0.9em;">¿No tienes cuenta? Regístrate aquí</p>
+
+                    <!-- Caja de guía para la profesora/reclutadores -->
+                    <div class="demo-credentials">
+                        <p style="text-align: center; font-size: 1.1em; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px;"><strong>🔑 Credenciales de Prueba (Demo)</strong></p>
+                        <p>👤 <strong>Acceso Talento Senior:</strong></p>
+                        <p style="margin-left: 20px;">Correo: <code>kirito@talento.cl</code> <br> Clave: <code>123</code></p>
+                        <p>🏢 <strong>Acceso Empresa B2B:</strong></p>
+                        <p style="margin-left: 20px;">Correo: <code>empresa@retail.cl</code> <br> Clave: <code>123</code></p>
+                    </div>
                 </div>
             </div>
 
+            <!-- ==========================================
+                 PANTALLA 2: TALENTO SENIOR
+                 ========================================== -->
             <div id="pantalla-talento" class="screen">
-                <button class="btn btn-volver" onclick="cambiarPantalla('pantalla-login')">⬅ Volver</button>
+                <button class="btn btn-volver" onclick="cerrarSesion()">⬅ Cerrar Sesión</button>
                 
                 <h2 style="text-align: left; color:#2c3e50; margin-top: 10px;">¡Hola, Kirito! 👋</h2>
                 
+                <!-- V2: Onboarding Talento Senior -->
+                <div class="guia-usuario">
+                    <h4>💡 ¿Qué hacer ahora? Guía rápida</h4>
+                    <ol>
+                        <li>Revisa los <strong>Proyectos Recomendados</strong> más abajo.</li>
+                        <li>Lee los pasos y el pago de cada tarea.</li>
+                        <li>Haz clic en <strong>"Comenzar esta tarea"</strong> para descargar el material, resolverlo y subir tu resultado.</li>
+                    </ol>
+                </div>
+
                 <div class="dashboard-stats">
                     <div class="stat-box" style="border-color: #2ecc71;">
                         <h4>Nivel Actual</h4>
@@ -134,27 +208,54 @@
                     </div>
                 </div>
 
-                <h3 style="color: #7f8c8d; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px;">Proyectos Recomendados para ti:</h3>
+                <div class="banner-seguridad">
+                    <strong>🔒 Entorno 100% Seguro y Confidencial:</strong> Tu perfil es anónimo. Las empresas evaluarán únicamente la calidad de tu trabajo, sin sesgos visuales ni de edad. Estás aquí por tu experiencia.
+                </div>
+
+                <h3 style="color: #7f8c8d; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-top: 0;">Proyectos Recomendados para ti:</h3>
 
                 <div class="card">
                     <h3>📊 Revisión de Planilla Excel <span class="badge-precio">💰 $15.000</span></h3>
-                    <p style="color: #555;">Busca errores de formato en un documento de inventario de bodega.</p>
-                    <small style="color: #7f8c8d;">⏱️ Tiempo estimado: 2 horas | Empresa Confidencial</small>
-                    <button class="btn btn-accion" onclick="alert('¡Postulación exitosa! El archivo Excel se está descargando en tu equipo.')">Comenzar esta tarea</button>
+                    <p class="intro-tarea">¡Hola! Necesitamos tu experiencia para ordenar y buscar errores de formato en este documento de inventario.</p>
+                    <ul class="paso-a-paso">
+                        <li><strong>Paso 1:</strong> Descarga el archivo Excel adjunto a tu computador.</li>
+                        <li><strong>Paso 2:</strong> Revisa que todas las columnas de "Stock" tengan el mismo formato.</li>
+                        <li><strong>Paso 3:</strong> Guarda los cambios y sube el archivo corregido en el botón de abajo.</li>
+                    </ul>
+                    <p class="tiempo">⏱️ Tiempo estimado: 2 horas a tu propio ritmo | Empresa Confidencial</p>
+                    <button class="btn-comenzar" onclick="alert('¡Excelente! Descargando archivo de prueba...')">Comenzar esta tarea</button>
                 </div>
 
                 <div class="card">
                     <h3>📞 Servicio al Cliente (Telefónico) <span class="badge-precio">💰 $25.000</span></h3>
-                    <p style="color: #555;">Contactar a 10 clientes para una breve encuesta de satisfacción.</p>
-                    <small style="color: #7f8c8d;">⏱️ Tiempo estimado: 4 horas | Empresa: Retail Chile</small>
-                    <button class="btn btn-accion" onclick="alert('¡Postulación exitosa! Ahora tienes acceso a la lista de teléfonos.')">Comenzar esta tarea</button>
+                    <p class="intro-tarea">Apóyanos contactando a nuestros clientes frecuentes para una breve encuesta.</p>
+                    <ul class="paso-a-paso">
+                        <li><strong>Paso 1:</strong> Revisa la lista de 10 contactos asignada a tu perfil.</li>
+                        <li><strong>Paso 2:</strong> Realiza la llamada leyendo la pauta de preguntas que te entregaremos.</li>
+                        <li><strong>Paso 3:</strong> Anota las respuestas directamente en el formulario del sistema.</li>
+                    </ul>
+                    <p class="tiempo">⏱️ Tiempo estimado: 4 horas | Empresa: Retail Chile</p>
+                    <button class="btn-comenzar" onclick="alert('¡Postulación exitosa! Ahora tienes acceso a la lista de teléfonos.')">Comenzar esta tarea</button>
                 </div>
             </div>
 
+            <!-- ==========================================
+                 PANTALLA 3: EMPRESA
+                 ========================================== -->
             <div id="pantalla-empresa" class="screen">
-                <button class="btn btn-volver" onclick="cambiarPantalla('pantalla-login')">⬅ Volver</button>
+                <button class="btn btn-volver" onclick="cerrarSesion()">⬅ Cerrar Sesión</button>
                 <h2 style="text-align: left; margin-top: 10px;">Panel de Reclutamiento Corporativo</h2>
                 
+                <!-- V2: Onboarding Empresa B2B -->
+                <div class="guia-usuario">
+                    <h4>💡 ¿Cómo evaluar talento sin sesgos?</h4>
+                    <ol>
+                        <li>Revisa la tabla de <strong>Resultados</strong> de las pruebas técnicas.</li>
+                        <li>Analiza el candidato basándote únicamente en el <strong>Puntaje Obtenido</strong> (nombre y edad ocultos).</li>
+                        <li>Haz clic en <strong>"Aprobar y Contratar"</strong> al mejor desempeño para revelar la identidad del candidato.</li>
+                    </ol>
+                </div>
+
                 <div class="dashboard-stats">
                     <div class="stat-box">
                         <h4>Proyectos Activos</h4>
@@ -206,14 +307,56 @@
 
     </div>
 
+    <!-- Botón Flotante de Ayuda -->
+    <a href="#" id="boton-flotante" class="btn-ayuda-flotante" onclick="alert('Iniciando chat en vivo con soporte técnico especializado de TalentoActivo. ¡Estamos aquí para ayudarte!')">
+        📞 ¿Necesitas ayuda con un paso?
+    </a>
+
+    <!-- LÓGICA JAVASCRIPT: CONTROL DE ACCESO SIMULADO -->
     <script>
+        function procesarLogin() {
+            // Leer lo que escribió el usuario
+            let email = document.getElementById('email-input').value.trim().toLowerCase();
+            let pass = document.getElementById('pass-input').value.trim();
+
+            // Validación de credenciales
+            if (email === 'kirito@talento.cl' && pass === '123') {
+                cambiarPantalla('pantalla-talento');
+            } 
+            else if (email === 'empresa@retail.cl' && pass === '123') {
+                cambiarPantalla('pantalla-empresa');
+            } 
+            else {
+                alert('🚫 Error: Credenciales inválidas. Por favor, revisa el correo y la contraseña e inténtalo de nuevo.');
+            }
+        }
+
+        function cerrarSesion() {
+            // Limpiar las cajas de texto por seguridad
+            document.getElementById('email-input').value = '';
+            document.getElementById('pass-input').value = '';
+            // Volver al Login
+            cambiarPantalla('pantalla-login');
+        }
+
         function cambiarPantalla(idPantallaDestino) {
+            // Ocultar todas las pantallas
             let pantallas = document.querySelectorAll('.screen');
             pantallas.forEach(function(pantalla) {
                 pantalla.classList.remove('active');
             });
+            
+            // Mostrar la pantalla de destino
             document.getElementById(idPantallaDestino).classList.add('active');
             window.scrollTo(0,0);
+
+            // Mostrar el botón de ayuda solo en la vista del talento senior
+            let btnAyuda = document.getElementById('boton-flotante');
+            if (idPantallaDestino === 'pantalla-talento') {
+                btnAyuda.style.display = 'block';
+            } else {
+                btnAyuda.style.display = 'none';
+            }
         }
     </script>
 </body>
